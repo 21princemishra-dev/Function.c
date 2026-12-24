@@ -52,8 +52,8 @@ printf("armastrong calculation = %d",sum);
 int main()
 {
 int num = 153;
-checkprime(num)
-reverse_num(num)
-armstrong(num)
+checkprime(num);
+reverse_num(num);
+armstrong(num);
 return 0;
 }
