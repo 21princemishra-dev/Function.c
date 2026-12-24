@@ -1,59 +1,114 @@
+#include <stdio.h>
 
-#include<stdio.h>
-void checkprime(int n)
+int isprime(int n)
 {
-for(int i = 2;i < n;i++)
-{
-if(n % i == 0)
-{
-printf("number is not prime");
-}
-else
-{
-printf("number is prime");
-}
-}
-}
-void sumDigit(int n)
-{
-int total = 0;
-int rem;
-while(n > 0)
-{
-rem=n % 10;
-total = total + rem;
-n= n/10;
+    int i;
 
+    if (n <= 1)
+        return 0;
+
+    for (i = 2; i <= n / 2; i++)
+    {
+        if (n % i == 0)
+            return 0;
+    }
+
+    return 1;
 }
-printf("the total of digits is:%d",total);
-}
-void reverse_num(int n)
+
+int sumDigits(int n)
 {
-int rem, rev=0;
-while(n != 0)
+    int sum = 0;
+
+    while (n != 0)
+    {
+        sum = sum + n % 10;
+        n = n / 10;
+    }
+
+    return sum;
+}
+
+int reverseNum(int n)
 {
-rem = n % 10;
-rev = rev * 10 + rem;
-n = n/10;
+    int rev = 0;
+
+    while (n != 0)
+    {
+        rev = rev * 10 + n % 10;
+        n = n / 10;
+    }
+
+    return rev;
 }
-printf("the reverse number is:%d",rev);
-}
-void armstrong(int n)
+
+// Armstrong Number Function
+int isArmstrong(int n)
 {
-int rem,sum = 0;
-while(n<=0)
-{
-rem = n % 10;
-sum = sum +rem * rem * rem;
-n=n/10;
+    int originalNum, remainder, result = 0;
+
+    originalNum = n;
+
+    while (originalNum != 0)
+    {
+        // Get the last digit
+        remainder = originalNum % 10;
+
+        result += remainder * remainder * remainder;
+
+        // Remove the last digit
+        originalNum /= 10;
+    }
+
+    if (result == n)
+        return 1;
+    else
+        return 0;
 }
-printf("armastrong calculation = %d",sum);
-}
+
 int main()
 {
-int num = 153;
-checkprime(num);
-reverse_num(num);
-armstrong(num);
-return 0;
+    int n, choice;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    printf("\n----- MENU -----");
+    printf("\n1. Check Prime Number");
+    printf("\n2. Sum of Digits");
+    printf("\n3. Reverse Number");
+    printf("\n4. Check Armstrong Number");
+
+    printf("\n\nEnter your choice: ");
+    scanf("%d", &choice);
+
+    switch (choice)
+    {
+        case 1:
+            if (isprime(n))
+                printf("%d is Prime", n);
+            else
+                printf("%d is Not Prime", n);
+            break;
+
+        case 2:
+            printf("Sum of Digits = %d", sumDigits(n));
+            break;
+
+        case 3:
+            printf("Reverse Number = %d", reverseNum(n));
+            break;
+
+        case 4:
+            if (isArmstrong(n))
+                printf("%d is an Armstrong number.", n);
+            else
+                printf("%d is not an Armstrong number.", n);
+            break;
+
+        default:
+            printf("Invalid Choice");
+    }
+
+    return 0;
 }
